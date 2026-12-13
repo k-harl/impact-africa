@@ -20,7 +20,8 @@ A static demo site for Impact.Africa, built from the 2027 company profile.
 
 - Plain HTML, CSS and JavaScript. No build step.
 - Forms are demo only: they validate input and show a thank-you message, but nothing is sent or stored.
-- Placeholders still to fill: project names and summaries, sponsor logos, and priority photos.
+- Placeholders still to fill: project names and summaries. Sponsors are invented sample names and logos (marked "Sample"), to be replaced with real ones.
+- Motion: CSS scroll-driven animations with an IntersectionObserver fallback, cross-page view transitions, and a still version for visitors who prefer reduced motion.
 - Security: Content Security Policy (scripts from this site only, no inline scripts or styles), strict referrer policy, no third-party trackers. The site is marked `noindex` because it is a demo.
 
 ## Hosting
