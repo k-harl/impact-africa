@@ -1,0 +1,98 @@
+(function () {
+  'use strict';
+
+  // Mobile menu
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+      nav.classList.toggle('is-open', !open);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+        toggle.focus();
+      }
+    });
+  }
+
+  // Projects filter (reads ?priority= so priorities can deep-link)
+  var tabs = document.querySelectorAll('.tab');
+  var projects = document.querySelectorAll('.project');
+  var count = document.getElementById('project-count');
+  function applyFilter(filter) {
+    var shown = 0;
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-pressed', t.dataset.filter === filter ? 'true' : 'false');
+    });
+    projects.forEach(function (p) {
+      var on = filter === 'all' || p.dataset.priority === filter;
+      p.hidden = !on;
+      if (on) shown++;
+    });
+    if (count) count.textContent = shown + (shown === 1 ? ' project' : ' projects');
+  }
+  if (tabs.length) {
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { applyFilter(t.dataset.filter); });
+    });
+    var allowed = ['all', 'entrepreneurship', 'citizenship', 'leadership'];
+    var q = new URLSearchParams(window.location.search).get('priority');
+    applyFilter(allowed.indexOf(q) > -1 ? q : 'all');
+  }
+
+  // Join as: selectable groups
+  var groups = document.querySelectorAll('.group');
+  var groupInput = document.getElementById('join-as');
+  groups.forEach(function (g) {
+    g.addEventListener('click', function () {
+      groups.forEach(function (x) { x.setAttribute('aria-pressed', x === g ? 'true' : 'false'); });
+      if (groupInput) groupInput.value = g.dataset.group;
+    });
+  });
+
+  // Demo forms: client-side validation and thank-you state (nothing is sent)
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function check(field) {
+    var input = field.querySelector('input, textarea');
+    var err = field.querySelector('.error');
+    if (!input || !err) return true;
+    var v = input.value.trim();
+    var msg = '';
+    if (input.required && !v) msg = input.dataset.msg || 'This field is required';
+    else if (input.type === 'email' && v && !EMAIL.test(v)) msg = 'Enter a valid email';
+    else if (v.length > 2000) msg = 'Keep it under 2,000 characters';
+    err.textContent = msg;
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  }
+  document.querySelectorAll('form.demo-form').forEach(function (form) {
+    var fields = form.querySelectorAll('.field');
+    fields.forEach(function (f) {
+      var input = f.querySelector('input, textarea');
+      if (input) input.addEventListener('input', function () {
+        var err = f.querySelector('.error');
+        if (err) err.textContent = '';
+        input.setAttribute('aria-invalid', 'false');
+      });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+      var first = null;
+      fields.forEach(function (f) {
+        if (!check(f)) { ok = false; if (!first) first = f.querySelector('input, textarea'); }
+      });
+      if (!ok) { if (first) first.focus(); return; }
+      var wrap = document.getElementById(form.dataset.wrap);
+      var done = document.getElementById(form.dataset.done);
+      if (wrap) wrap.hidden = true;
+      if (done) { done.hidden = false; done.focus(); }
+    });
+  });
+})();
