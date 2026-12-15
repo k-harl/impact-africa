@@ -275,3 +275,17 @@ a:hover { color: var(--deep); }
 .contact-item a, .contact-item strong { overflow-wrap: anywhere; }
 @media (max-width: 480px) { .contact-item a, .contact-item strong { font-size: 20px; } }
 .join-band { grid-template-columns: 1fr; gap: 28px; text-align: left; }
+
+/* Who we are: orange accent, matching the rest of the site */
+.page-who-we-are .page-hero .eyebrow { color: var(--orange); }
+.page-who-we-are .page-hero h1::after { content: ""; display: block; width: 72px; height: 6px; margin-top: 24px; background: var(--orange); border-radius: 3px; }
+.page-who-we-are .section .h2.reveal::before,
+.page-who-we-are .section .stack > .eyebrow + .h2::before { content: ""; display: block; width: 56px; height: 5px; margin-bottom: 18px; background: var(--orange); border-radius: 3px; }
+.page-who-we-are .stack:has(> .lead:first-child) { border-left: 4px solid var(--orange); padding-left: 24px; }
+.page-who-we-are .statement--teal .eyebrow { color: var(--orange); }
+.page-who-we-are .statement--aqua .eyebrow { color: var(--orange-text); }
+.page-who-we-are .statement { border-top: 5px solid var(--orange); }
+.page-who-we-are .section--mist .card { border-top: 4px solid var(--orange); }
+.page-who-we-are .section--mist .icon-tile { background: var(--orange); color: var(--ink); }
+.page-who-we-are .signature strong { color: var(--ink); box-shadow: inset 0 -6px 0 var(--orange); }
+.page-who-we-are .stack > .eyebrow { color: var(--orange-text); }
