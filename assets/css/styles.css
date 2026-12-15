@@ -146,7 +146,7 @@ a:hover { color: var(--deep); }
 .error { font-size: 14px; color: var(--error); min-height: 0; }
 .step { font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); }
 .groups { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: 28px; }
-.group { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 18px 20px; min-height: 64px; font: 600 22px/1.1 var(--display); color: var(--ink); cursor: pointer; }
+.group { text-decoration: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 18px 20px; min-height: 64px; font: 600 22px/1.1 var(--display); color: var(--ink); cursor: pointer; }
 .group[aria-pressed="true"] { border-color: var(--teal); }
 .group__dot { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 2px solid var(--field); display: flex; align-items: center; justify-content: center; color: #fff; }
 .group__dot svg { width: 16px; height: 16px; visibility: hidden; }
@@ -267,3 +267,10 @@ a:hover { color: var(--deep); }
   .marquee__track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 24px; }
   .marquee__track li[aria-hidden="true"] { display: none; }
 }
+
+.group svg { width: 22px; height: 22px; flex: none; color: var(--teal); }
+.group:hover, .group:focus-visible { border-color: var(--teal); }
+.privacy { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid rgba(210,230,230,.2); font-size: 14px; color: #B4DBDC; }
+.site-footer .wrap + .privacy { max-width: var(--wrap); margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
+.contact-item a, .contact-item strong { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .contact-item a, .contact-item strong { font-size: 20px; } }
