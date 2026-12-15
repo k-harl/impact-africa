@@ -93,7 +93,7 @@
     });
   });
 
-  // Demo forms: client-side validation and thank-you state (nothing is sent)
+  // Forms: client-side validation, then open the visitor's email app addressed to info@
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   function check(field) {
     var input = field.querySelector('input, textarea');
@@ -126,6 +126,17 @@
         if (!check(f)) { ok = false; if (!first) first = f.querySelector('input, textarea'); }
       });
       if (!ok) { if (first) first.focus(); return; }
+      var lines = [];
+      var as = form.querySelector('[name="join-as"]');
+      if (as) lines.push('Joining as: ' + as.value);
+      fields.forEach(function (f) {
+        var i = f.querySelector('input, textarea');
+        var l = f.querySelector('label');
+        if (i && i.value.trim()) lines.push(l.firstChild.textContent.trim() + ': ' + i.value.trim());
+      });
+      window.location.href = 'mailto:info@impactdotafrica.com?subject=' +
+        encodeURIComponent(form.dataset.subject || 'Impact.Africa website') +
+        '&body=' + encodeURIComponent(lines.join('\n\n'));
       var wrap = document.getElementById(form.dataset.wrap);
       var done = document.getElementById(form.dataset.done);
       if (wrap) wrap.hidden = true;
